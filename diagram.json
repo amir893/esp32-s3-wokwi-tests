@@ -1,0 +1,299 @@
+{
+ "version": 1,
+ "author": "esp32-s3-wokwi-tests",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-s3-devkitc-1",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {
+    "flashSize": "16",
+    "psramSize": "2"
+   }
+  },
+  {
+   "type": "wokwi-logic-analyzer",
+   "id": "logic",
+   "top": 240,
+   "left": 260,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "pwrfail",
+   "top": 60,
+   "left": -200,
+   "attrs": {
+    "color": "red",
+    "label": "Power fails",
+    "bounce": "0"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rpf",
+   "top": 10,
+   "left": -190,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "pump",
+   "top": -20,
+   "left": 300,
+   "attrs": {
+    "color": "blue",
+    "label": "Pump"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rpump",
+   "top": 20,
+   "left": 190,
+   "attrs": {
+    "value": "330"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "pdpump",
+   "top": 20,
+   "left": 400,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "sv1",
+   "top": 40,
+   "left": 300,
+   "attrs": {
+    "color": "green",
+    "label": "Valve 1"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rsv1",
+   "top": 80,
+   "left": 190,
+   "attrs": {
+    "value": "330"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "pdsv1",
+   "top": 80,
+   "left": 400,
+   "attrs": {
+    "value": "10000"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "sv2",
+   "top": 100,
+   "left": 300,
+   "attrs": {
+    "color": "yellow",
+    "label": "Valve 2"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rsv2",
+   "top": 140,
+   "left": 190,
+   "attrs": {
+    "value": "330"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "pdsv2",
+   "top": 140,
+   "left": 400,
+   "attrs": {
+    "value": "10000"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "pwrfail:1.r",
+   "esp:13",
+   "orange",
+   []
+  ],
+  [
+   "pwrfail:2.r",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "rpf:1",
+   "esp:3V3.1",
+   "red",
+   []
+  ],
+  [
+   "rpf:2",
+   "esp:13",
+   "orange",
+   []
+  ],
+  [
+   "esp:13",
+   "logic:D3",
+   "orange",
+   []
+  ],
+  [
+   "esp:47",
+   "rpump:1",
+   "blue",
+   []
+  ],
+  [
+   "rpump:2",
+   "pump:A",
+   "blue",
+   []
+  ],
+  [
+   "pump:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:47",
+   "logic:D0",
+   "blue",
+   []
+  ],
+  [
+   "pdpump:1",
+   "esp:47",
+   "blue",
+   []
+  ],
+  [
+   "pdpump:2",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:41",
+   "rsv1:1",
+   "green",
+   []
+  ],
+  [
+   "rsv1:2",
+   "sv1:A",
+   "green",
+   []
+  ],
+  [
+   "sv1:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:41",
+   "logic:D1",
+   "green",
+   []
+  ],
+  [
+   "pdsv1:1",
+   "esp:41",
+   "green",
+   []
+  ],
+  [
+   "pdsv1:2",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:42",
+   "rsv2:1",
+   "yellow",
+   []
+  ],
+  [
+   "rsv2:2",
+   "sv2:A",
+   "yellow",
+   []
+  ],
+  [
+   "sv2:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:42",
+   "logic:D2",
+   "yellow",
+   []
+  ],
+  [
+   "pdsv2:1",
+   "esp:42",
+   "yellow",
+   []
+  ],
+  [
+   "pdsv2:2",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "logic:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:36",
+   "esp:38",
+   "purple",
+   []
+  ],
+  [
+   "esp:38",
+   "logic:D4",
+   "purple",
+   []
+  ]
+ ],
+ "dependencies": {}
+}
